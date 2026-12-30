@@ -13,7 +13,7 @@
   imports =
     [ # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
-      /home/johan/localapps.nix
+      # /home/johan/localapps.nix
     ];
 
   # Bootloader.
@@ -88,6 +88,10 @@
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     elisa
     qrca
+    kmail
+    ktnef
+    kontact
+    merkuro
   ];
 
   # Enable the COSMIC desktop environment
@@ -157,13 +161,13 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    dnsmasq # default libvirt network
+    # dnsmasq # default libvirt network
     ffmpeg
     git
     mpv
     python3
     topgrade
-    distrobox
+    # distrobox
     wget
   ];
 
@@ -175,11 +179,11 @@
   users.defaultUserShell = pkgs.fish;
 
   # Enable virtualisation
-  programs.virt-manager.enable = true;
-  virtualisation.libvirtd = {
-    enable = true;
-    qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
-  };
+  # programs.virt-manager.enable = true;
+  # virtualisation.libvirtd = {
+  #   enable = true;
+  #   qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
+  # };
   # virsh net-autostart default
 
   # virtualisation.virtualbox.host.enable = true;
