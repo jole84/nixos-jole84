@@ -25,6 +25,8 @@
   #   device = "/dev/vda"; #replace with the drive intended for boot
   # };
 
+  nix.settings.extra-experimental-features = [ "nix-command" "flakes" ];
+
   # Bluetooth
   hardware.bluetooth.enable = true; # enables support for Bluetooth
   hardware.bluetooth.powerOnBoot = true; # powers up the default Bluetooth controller on boot
@@ -162,13 +164,18 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     # dnsmasq # default libvirt network
+    chromium
     ffmpeg
     git
     mpv
-    python3
     topgrade
     # distrobox
     wget
+    (python3.withPackages (python-pkgs: with python-pkgs; [
+      pandas
+      geopandas
+      requests
+    ]))
   ];
 
   # enable flatpak
